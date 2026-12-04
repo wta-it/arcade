@@ -134,6 +134,35 @@
     border-bottom-color: var(--gold);
   }
 
+  .week-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -6px 0 20px;
+  }
+
+  .week-nav a {
+    font-family: var(--heading-font);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 4px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+  }
+
+  .week-nav a:hover {
+    color: var(--text);
+    border-color: var(--purple-light);
+  }
+
+  .week-nav a[aria-current="page"] {
+    color: var(--background);
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
   .game-count {
     margin: 0 0 16px;
     color: var(--text-dim);
@@ -248,6 +277,7 @@
   <p class="intro">Games made by IT exploratory students at Westfield Technical Academy.</p>
 
   <nav class="year-nav" id="year-nav" aria-label="Exploratory year"></nav>
+  <nav class="week-nav" id="week-nav" aria-label="Exploratory week"></nav>
 
   <p class="game-count" id="game-count"></p>
   <ul class="games" id="games"></ul>
@@ -257,69 +287,177 @@
 
 <script>
 // Add new games to the top of this list.
-// maker: first name and last initial only
+// maker: first name and last initial only, leave "" if you don't have it
 // year: the year of the exploratory the game came from
+// week: which one-week exploratory rotation it came from (1, 2, 3...)
 // image: optional screenshot, a file next to this page or a link, leave "" for a drawn cover
 // addedOn: YYYY-MM-DD, newest show first
 const games = [
   {
-    title: "Squiid",
-    maker: "Week 3 Student",
+    title: "Sprite Flight V3",
+    maker: "",
     year: 2026,
-    description: "squid",
+    week: 4,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
+    link: "https://play.unity.com/en/games/91764717-325b-414e-900b-152c516eaf55/webbuilds",
+    image: "",
+    addedOn: "2026-12-04"
+  },
+  {
+    title: "Sprite Flight (Week 4)",
+    maker: "",
+    year: 2026,
+    week: 4,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
+    link: "https://play.unity.com/en/games/87ddcbfa-e5fc-4f4b-aa91-abc3ca7ede7e/web",
+    image: "",
+    addedOn: "2026-12-04"
+  },
+  {
+    title: "Beeeeeeeee",
+    maker: "",
+    year: 2026,
+    week: 4,
+    description: "Collect honey and survive from the wasps.",
+    link: "https://play.unity.com/en/games/18a5865c-81b6-4e63-9692-2a672ceb3938/webbuild",
+    image: "",
+    addedOn: "2026-12-04"
+  },
+  {
+    title: "Sprite Flight (Week 4)",
+    maker: "",
+    year: 2026,
+    week: 4,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
+    link: "https://play.unity.com/en/games/205dc6da-7b8a-4ae6-9fdb-09ebbd3efff8/ddddddd",
+    image: "",
+    addedOn: "2026-12-04"
+  },
+  {
+    title: "fun spaceship game",
+    maker: "",
+    year: 2026,
+    week: 4,
+    description: "fun game that took three days to make in IT technology",
+    link: "https://play.unity.com/en/games/942c7282-865b-49af-82bc-aa49e0342125/fun-spaceship-game",
+    image: "",
+    addedOn: "2026-12-04"
+  },
+  {
+    title: "Sprite Flight (Week 4)",
+    maker: "",
+    year: 2026,
+    week: 4,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
+    link: "https://play.unity.com/en/games/8bb42cc5-2cac-4e16-ae9f-ea6951bb7959/web",
+    image: "",
+    addedOn: "2026-12-04"
+  },
+  {
+    title: "space lobotomy =)",
+    maker: "",
+    year: 2026,
+    week: 4,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
+    link: "https://play.unity.com/en/games/ca432f56-927e-42e9-8e60-955aeba6b92f/space-lobotomy",
+    image: "",
+    addedOn: "2026-12-04"
+  },
+  {
+    title: "Sprite Flight (Week 4)",
+    maker: "",
+    year: 2026,
+    week: 4,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
+    link: "https://play.unity.com/en/games/cd310eb6-0b4c-4034-af14-98d7872117df/web",
+    image: "",
+    addedOn: "2026-12-04"
+  },
+  {
+    title: "Sprite Flights",
+    maker: "",
+    year: 2026,
+    week: 4,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
+    link: "https://play.unity.com/en/games/2b3e4a42-a168-441d-9587-be0f1fe31c00/sprite-flights",
+    image: "",
+    addedOn: "2026-12-04"
+  },
+  {
+    title: "long rocketship",
+    maker: "",
+    year: 2026,
+    week: 4,
+    description: "try not to hit the meteors",
+    link: "https://play.unity.com/en/games/84adb06f-beeb-4720-81bc-1a23e2444fbf/my-long-rocketship",
+    image: "",
+    addedOn: "2026-12-04"
+  },
+  {
+    title: "Squiid",
+    maker: "",
+    year: 2026,
+    week: 3,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
     link: "https://play.unity.com/en/games/74a45759-9564-4688-bdba-a6d2a1d16a9a/webbuilds",
     image: "",
     addedOn: "2026-11-20"
   },
   {
     title: "Sprite Flight Test Build",
-    maker: "Week 1 Student",
+    maker: "",
     year: 2026,
-    description: "",
+    week: 1,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
     link: "https://play.unity.com/en/games/1149ef21-f470-4f53-87a4-d8ce83fc2ecf/sprite-flight-week-1",
     image: "",
     addedOn: "2026-11-30"
   },
   {
     title: "Sprite Flight",
-    maker: "Week 3 Student",
+    maker: "",
     year: 2026,
-    description: "",
+    week: 3,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
     link: "https://play.unity.com/en/games/c8e67541-8e6b-4442-95d9-e62023d23bea/build",
     image: "",
     addedOn: "2026-11-20"
   },
   {
     title: "Sprite Flight",
-    maker: "Week 3 Student",
+    maker: "",
     year: 2026,
-    description: "",
+    week: 3,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
     link: "https://play.unity.com/en/games/54eb6ae0-dc0f-4ab5-87da-6425cbe49554/build",
     image: "",
     addedOn: "2026-11-20"
   },
   {
     title: "Sprite Flight",
-    maker: "Week 3 Student",
+    maker: "",
     year: 2026,
-    description: "",
+    week: 3,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
     link: "https://play.unity.com/en/games/5585fc9e-63b0-45c0-ad44-244a3ee7a4ab/build",
     image: "",
     addedOn: "2026-11-20"
   },
   {
     title: "Sprite Flight",
-    maker: "Week 3 Student",
+    maker: "",
     year: 2026,
-    description: "",
+    week: 3,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
     link: "https://play.unity.com/en/games/e761d189-24a5-4648-ab87-6a1029c9a002/build",
     image: "",
     addedOn: "2026-11-20"
   },
   {
-    title: "Bild",
-    maker: "Week 3 Student",
+    title: "Sprite Flight (Week 3)",
+    maker: "",
     year: 2026,
+    week: 3,
     description: "Rocket you have to not get hit by a ball.",
     link: "https://play.unity.com/en/games/10d9204c-c821-469c-94d5-09c55d411930/bild",
     image: "",
@@ -327,8 +465,9 @@ const games = [
   },
   {
     title: "Sprite Flight",
-    maker: "Week 3 Student",
+    maker: "",
     year: 2026,
+    week: 3,
     description: "You are a sentient rocket ship. Your goal? Try not to get hit by those evil purple hexagon meteors of course!!",
     link: "https://play.unity.com/en/games/c8cfebc4-825f-491d-ad51-c6dfae1818ed/sprite-flight",
     image: "https://play.unity.com/api/v1/files/file/55fe07fa-23aa-4427-b6bc-85323502b33b/content",
@@ -336,8 +475,9 @@ const games = [
   },
   {
     title: "Sprite Flight",
-    maker: "Week 3 Student",
+    maker: "",
     year: 2026,
+    week: 3,
     description: "Rocket Game involving the skills off pros.",
     link: "https://play.unity.com/en/games/a8364cdd-dfd3-43a9-ad2e-51bbfa30389a/build",
     image: "",
@@ -345,17 +485,19 @@ const games = [
   },
   {
     title: "Sprite Flight",
-    maker: "Week 3 Student",
+    maker: "",
     year: 2026,
-    description: "",
+    week: 3,
+    description: "Avoid the obstacles on the screen and fly your ship around as long as you can.",
     link: "https://play.unity.com/en/games/f9258351-4de2-4e08-b34e-7513b19320a5/build",
     image: "",
     addedOn: "2026-11-20"
   },
   {
     title: "Sprite Flight",
-    maker: "Week 3 Student",
+    maker: "",
     year: 2026,
+    week: 3,
     description: "please play my game",
     link: "https://play.unity.com/en/games/b3d601a5-7180-407f-a3b8-f2306feec958/build",
     image: "",
@@ -482,6 +624,23 @@ const years = [...new Set(games.map((game) => game.year))]
   .filter((year) => year >= 2026)
   .sort((first, second) => second - first);
 
+// the weeks that have games in a given year, newest week first
+function weeksInYear(year) {
+  return [...new Set(games.filter((game) => game.year === year).map((game) => game.week))]
+    .filter((week) => Number.isInteger(week))
+    .sort((first, second) => second - first);
+}
+
+function markCurrentLink(navId, currentHref) {
+  for (const link of document.querySelectorAll(`#${navId} a`)) {
+    if (link.getAttribute("href") === currentHref) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
+}
+
 function makeYearNav() {
   const nav = document.getElementById("year-nav");
   for (const year of years) {
@@ -492,38 +651,51 @@ function makeYearNav() {
   }
 }
 
-function showYear() {
-  // the year comes from the address bar (like #2026), otherwise the newest year
-  const yearFromAddress = Number(location.hash.slice(1));
-  const selectedYear = years.includes(yearFromAddress) ? yearFromAddress : years[0];
-
-  for (const link of document.querySelectorAll("#year-nav a")) {
-    if (link.getAttribute("href") === `#${selectedYear}`) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
+function makeWeekNav(year, weeks) {
+  const nav = document.getElementById("week-nav");
+  nav.replaceChildren();
+  for (const week of weeks) {
+    const link = document.createElement("a");
+    link.href = `#${year}-week-${week}`;
+    link.textContent = `Week ${week}`;
+    nav.append(link);
   }
+}
 
-  const yearGames = games
-    .filter((game) => game.year === selectedYear)
+function showGames() {
+  // the address bar looks like #2026 or #2026-week-3
+  // anything missing falls back to the newest year and its newest week
+  const addressParts = location.hash.slice(1).match(/^(\d+)(?:-week-(\d+))?$/);
+  const yearFromAddress = addressParts ? Number(addressParts[1]) : NaN;
+  const weekFromAddress = addressParts && addressParts[2] ? Number(addressParts[2]) : NaN;
+
+  const selectedYear = years.includes(yearFromAddress) ? yearFromAddress : years[0];
+  const weeks = weeksInYear(selectedYear);
+  const selectedWeek = weeks.includes(weekFromAddress) ? weekFromAddress : weeks[0];
+
+  markCurrentLink("year-nav", `#${selectedYear}`);
+  makeWeekNav(selectedYear, weeks);
+  markCurrentLink("week-nav", `#${selectedYear}-week-${selectedWeek}`);
+
+  const weekGames = games
+    .filter((game) => game.year === selectedYear && game.week === selectedWeek)
     .sort((first, second) => (second.addedOn || "").localeCompare(first.addedOn || ""));
 
   const list = document.getElementById("games");
   list.replaceChildren();
 
-  if (yearGames.length === 0) {
+  if (weekGames.length === 0) {
     const message = document.createElement("li");
     message.className = "no-games";
     message.textContent = "No games yet.";
     list.append(message);
   } else {
-    for (const game of yearGames) {
+    for (const game of weekGames) {
       list.append(makeGameCard(game));
     }
   }
 
-  document.getElementById("game-count").textContent = `${yearGames.length} ${yearGames.length === 1 ? "game" : "games"}`;
+  document.getElementById("game-count").textContent = `${weekGames.length} ${weekGames.length === 1 ? "game" : "games"}`;
 }
 
 // if logo.png isn't there yet, show an empty spot instead of a broken image
@@ -546,10 +718,10 @@ if (logo.complete && logo.naturalWidth === 0) {
   logo.addEventListener("error", showLogoSpot, { once: true });
 }
 
-window.addEventListener("hashchange", showYear);
+window.addEventListener("hashchange", showGames);
 
 makeYearNav();
-showYear();
+showGames();
 </script>
 </body>
 </html>
